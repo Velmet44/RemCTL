@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "remctl"
+version = "0.1.1"
+description = "Secure LAN-based remote PC control and administration"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "remctl contributors"},
+]
+keywords = ["remote-control", "lan", "administration"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking",
+]
+
+dependencies = [
+    "typer>=0.12",
+    "pydantic>=2",
+    "cryptography>=42",
+    "zeroconf>=0.132",
+    "psutil>=5.9",
+    "mss>=9.0",
+    "rich>=13",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3",
+    "ruff>=0.3",
+    "mypy>=1.8",
+]
+
+[project.scripts]
+remctl = "remctl.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/remctl"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_any_generics = false
+disallow_subclassing_any = false
+exclude = ["tests/"]
